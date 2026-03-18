@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EBA EXCLUSIVE - Where Confidence Becomes Style</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #1a1a1a;
+            line-height: 1.6;
+            background-color: #ffffff;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Ethiopian Flag Colors Accent */
+        .ethiopian-accent {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #078930 0%, #078930 33%, #FCDD09 33%, #FCDD09 66%, #DA121A 66%, #DA121A 100%);
+            border-radius: 50%;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background-color: #d4af37;
+            color: #0a0a0a;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            z-index: 99;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: #fff;
+            color: #d4af37;
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: #0a0a0a;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #d4af37;
+            text-decoration: none;
+            letter-spacing: 3px;
+        }
+
+        .logo span {
+            color: #fff;
+            font-weight: 300;
+            font-size: 24px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: #d4af37;
+        }
+
+        .nav-menu a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #d4af37;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-icons a {
+            color: #fff;
+            font-size: 18px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-icons a:hover {
+            color: #d4af37;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #d4af37;
+            color: #0a0a0a;
+            font-size: 11px;
+            font-weight: 600;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 72px;
+            margin-bottom: 20px;
+            color: #d4af37;
+            font-family: 'Cormorant Garamond', serif;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-content h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: #d4af37;
+            color: #0a0a0a;
+        }
+
+        .btn-primary:hover {
+            background-color: #fff;
+            color: #0a0a0a;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline {
+            border: 2px solid #fff;
+            color: #fff;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: #d4af37;
+            border-color: #d4af37;
+            color: #0a0a0a;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 100px 0;
+            background-color: #ffffff;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 48px;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #d4af37;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .about-block {
+            margin-bottom: 50px;
+            padding: 40px;
+            background-color: #f9f9f9;
+            border-left: 4px solid #d4af37;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .about-block:hover {
+            transform: translateX(10px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.1);
+        }
+
+        .about-block h3 {
+            font-size: 28px;
+            color: #d4af37;
+            margin-bottom: 20px;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .about-block p {
+            color: #444;
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .about-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .about-quote {
+            text-align: center;
+            margin: 60px 0 40px;
+            padding: 40px;
+            background: linear-gradient(rgba(212, 175, 55, 0.05), rgba(212, 175, 55, 0.1));
+            border-radius: 10px;
+        }
+
+        .about-quote p {
+            font-size: 24px;
+            font-style: italic;
+            color: #1a1a1a;
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1.6;
+        }
+
+        .about-quote .author {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #d4af37;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Featured Categories */
+        .featured-categories {
+            padding: 80px 0;
+            background-color: #f5f5f5;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .category-card {
+            position: relative;
+            overflow: hidden;
+            height: 400px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .category-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.4s ease;
+        }
+
+        .category-overlay h3 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: #d4af37;
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .category-overlay p {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transform: translateY(20px);
+            transition: transform 0.4s ease 0.1s;
+        }
+
+        .category-card:hover .category-overlay h3,
+        .category-card:hover .category-overlay p {
+            transform: translateY(0);
+        }
+
+        /* Values Section */
+        .values-section {
+            padding: 80px 0;
+            background-color: #ffffff;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 40px 30px;
+            background-color: #f9f9f9;
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-color: #d4af37;
+        }
+
+        .value-card i {
+            font-size: 48px;
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        .value-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .value-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Features Section */
+        .features {
+            background-color: #0a0a0a;
+            padding: 70px 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .feature i {
+            font-size: 42px;
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        .feature h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .feature p {
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(rgba(10, 10, 10, 0.95), rgba(10, 10, 10, 0.95)), url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 90px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .newsletter h3 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            color: #d4af37;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .newsletter p {
+            font-size: 16px;
+            margin-bottom: 35px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.9;
+        }
+
+        .newsletter-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            gap: 15px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 16px 25px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            background: transparent;
+            font-size: 14px;
+            outline: none;
+            color: #fff;
+            border-radius: 0;
+        }
+
+        .newsletter-form input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .newsletter-form input:focus {
+            border-color: #d4af37;
+        }
+
+        .newsletter-form button {
+            padding: 16px 40px;
+            background-color: #d4af37;
+            color: #0a0a0a;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 0;
+        }
+
+        .newsletter-form button:hover {
+            background-color: #fff;
+            color: #0a0a0a;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer - Fixed exactly as requested */
+        .footer {
+            background-color: #000;
+            color: #999;
+            padding: 70px 0 30px;
+            border-top: 3px solid #d4af37;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h4 {
+            color: #d4af37;
+            font-size: 18px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            padding-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: #d4af37;
+        }
+
+        .footer-col p {
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #999;
+        }
+
+        .footer-col .brand-tagline {
+            color: #d4af37;
+            font-weight: 600;
+            font-size: 16px;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #999;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-col ul li a:hover {
+            color: #d4af37;
+            transform: translateX(5px);
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #999;
+            line-height: 1.6;
+        }
+
+        .contact-info li i {
+            color: #d4af37;
+            width: 20px;
+            font-size: 16px;
+            margin-top: 3px;
+        }
+
+        .contact-info li a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-info li a:hover {
+            color: #d4af37;
+        }
+
+        .contact-address {
+            display: block;
+            line-height: 1.6;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-bottom .copyright span {
+            color: #d4af37;
+            font-weight: 600;
+        }
+
+        .footer-bottom .footer-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-bottom .footer-links a {
+            color: #999;
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-bottom .footer-links a:hover {
+            color: #d4af37;
+        }
+
+        /* Ethiopian Flag in Footer */
+        .ethiopia-flag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(212, 175, 55, 0.1);
+            padding: 5px 10px;
+            border-radius: 20px;
+            margin-top: 10px;
+        }
+
+        .ethiopia-flag span {
+            color: #d4af37;
+            font-size: 12px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .nav-menu {
+                gap: 20px;
+            }
+            
+            .hero-content h1 {
+                font-size: 56px;
+            }
+            
+            .hero-content h2 {
+                font-size: 28px;
+            }
+
+            .category-grid,
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 42px;
+            }
+            
+            .hero-content h2 {
+                font-size: 24px;
+            }
+            
+            .hero-content p {
+                font-size: 16px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .hero-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .category-grid,
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-block {
+                padding: 30px 20px;
+            }
+            
+            .about-block h3 {
+                font-size: 24px;
+            }
+            
+            .about-quote p {
+                font-size: 20px;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+                padding: 0 20px;
+            }
+            
+            .newsletter-form button {
+                width: 100%;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .footer-bottom .footer-links {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .section-title h2 {
+                font-size: 36px;
+            }
+            
+            .hero-content h1 {
+                font-size: 36px;
+            }
+            
+            .hero-content h2 {
+                font-size: 20px;
+            }
+            
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-bottom .footer-links {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html">EBA<span>EXCLUSIVE</span></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">HOME</a></li>
+                <li><a href="collection.html">COLLECTION</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="fas fa-user"></i></a>
+                <a href="#"><i class="fas fa-shopping-bag"></i><span class="cart-count">2</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>EBA EXCLUSIVE</h1>
+            <h2>Professional Style That Speaks for You <span class="ethiopian-accent"></span></h2>
+            <p>Discover premium men's clothing that combines confidence, identity, and attitude with elegant professionalism.</p>
+            <div class="hero-buttons">
+                <a href="collection.html" class="btn btn-primary">SHOP COLLECTION</a>
+                <a href="about.html" class="btn btn-outline">EXPLORE MORE</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section with Description -->
+    <section class="about-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Welcome to EBA EXCLUSIVE</h2>
+                <p>Where Confidence Becomes Style <span class="ethiopian-accent"></span></p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-block">
+                    <h3>Style That Speaks for You</h3>
+                    <p>At EBA Exclusive, we believe that true style is more than fashion — it is confidence, identity, and attitude. Our brand was created for men who want to stand out with elegance while maintaining a professional and modern look.</p>
+                    <p>EBA Exclusive offers a carefully selected range of men's clothing, shoes, and accessories designed to bring together sophistication and everyday comfort. Every item reflects our commitment to quality, detail, and contemporary design.</p>
+                </div>
+
+                <div class="about-block">
+                    <h3>A Brand Built on Excellence</h3>
+                    <p>EBA Exclusive represents a new generation of men's fashion where simplicity meets luxury. We focus on delivering products that combine clean design, reliable quality, and modern aesthetics.</p>
+                    <p>Our collections are designed for men who value both professional appearance and personal style. Whether you are preparing for a busy workday, attending an event, or enjoying your daily life, EBA Exclusive helps you present yourself with confidence.</p>
+                </div>
+
+                <div class="about-block">
+                    <h3>Inspired by Modern Lifestyle</h3>
+                    <p>Today's lifestyle requires fashion that is flexible, stylish, and comfortable. EBA Exclusive understands this need and provides fashion essentials that support your everyday journey.</p>
+                    <p>From premium suits and jackets to casual wear and accessories, our products are created to fit the rhythm of modern living.</p>
+                </div>
+
+                <div class="about-block">
+                    <h3>The EBA Exclusive Experience</h3>
+                    <p>Choosing EBA Exclusive means choosing more than just fashion. It means joining a brand that values quality, trust, and individuality. Our goal is to deliver products that make every customer feel confident, stylish, and ready for any opportunity.</p>
+                    <p>We are committed to growing as a brand that represents modern fashion, professional style, and lasting quality.</p>
+                </div>
+
+                <div class="about-quote">
+                    <p>Step Forward with Confidence</p>
+                    <p class="author">Explore the world of EBA Exclusive and discover fashion designed to match your ambition and personality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="featured-categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Collections</h2>
+                <p>Discover our premium clothing selection</p>
+            </div>
+            
+            <div class="category-grid">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Men's Suits">
+                    <div class="category-overlay">
+                        <h3>SUITS</h3>
+                        <p>Italian Wool & Cashmere</p>
+                    </div>
+                </div>
+                
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Men's Jackets">
+                    <div class="category-overlay">
+                        <h3>JACKETS</h3>
+                        <p>Leather & Blazers</p>
+                    </div>
+                </div>
+                
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1593032465175-481ac7f401a0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Men's Knitwear">
+                    <div class="category-overlay">
+                        <h3>KNITWEAR</h3>
+                        <p>Cashmere & Merino</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Values</h2>
+                <p>What makes EBA Exclusive different</p>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <i class="fas fa-tshirt"></i>
+                    <h3>Premium Fabrics</h3>
+                    <p>We source only the finest Italian wool, cashmere, and Egyptian cotton for our clothing collection.</p>
+                </div>
+                
+                <div class="value-card">
+                    <i class="fas fa-cut"></i>
+                    <h3>Expert Tailoring</h3>
+                    <p>Every piece is crafted with precision, ensuring the perfect fit and exceptional comfort.</p>
+                </div>
+                
+                <div class="value-card">
+                    <i class="fas fa-hand-sparkles"></i>
+                    <h3>Attention to Detail</h3>
+                    <p>From stitching to buttons, every detail matters. We ensure perfection in every garment.</p>
+                </div>
+                
+                <div class="value-card">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>Professional Style</h3>
+                    <p>Designed for men who value professional appearance without compromising on comfort.</p>
+                </div>
+                
+                <div class="value-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>Customer Trust</h3>
+                    <p>Building lasting relationships through exceptional service and quality products.</p>
+                </div>
+                
+                <div class="value-card">
+                    <i class="fas fa-infinity"></i>
+                    <h3>Timeless Elegance</h3>
+                    <p>Creating pieces that transcend seasonal trends and become wardrobe staples.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h4>FREE SHIPPING</h4>
+                    <p>In Addis Ababa over 15,000 ETB</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-undo-alt"></i>
+                    <h4>30 DAY RETURNS</h4>
+                    <p>Hassle-free returns</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>100% AUTHENTIC</h4>
+                    <p>Genuine luxury products</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h4>TELEBIRR PAYMENT</h4>
+                    <p>Local payment accepted</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h3>Join The EBA Exclusive Circle</h3>
+            <p>Subscribe for exclusive access to new arrivals and private sales</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit">SUBSCRIBE</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer - Fixed exactly as requested -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <!-- About Column -->
+                <div class="footer-col">
+                    <h4>EBA EXCLUSIVE</h4>
+                    <p>Where Confidence Becomes Style. Premium men's fashion for the modern Ethiopian gentleman who values quality, elegance, and individuality.</p>
+                    <p>Discover fashion designed to match your ambition and personality.</p>
+                    <div class="brand-tagline">— Style That Speaks for You —</div>
+                </div>
+                
+                <!-- Shop Column -->
+                <div class="footer-col">
+                    <h4>SHOP</h4>
+                    <ul>collection.html">New Arrivals</a></li>
+                        <li><a href="collection.html">Suits</a></li>
+                        <li><a href="collection.html">Jackets</a></li>
+                        <li><a href="collection.html">Knitwear</a></li>
+                        <li><a href="collection.html">Shirts</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Support Column -->
+                <div class="footer-col">
+                    <h4>SUPPORT</h4>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Track Order</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Connect Column -->
+                <div class="footer-col">
+                    <h4>CONNECT</h4>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span class="contact-address">
+                                Bole Road, Dembel City Center<br>
+                                4th Floor, Suite 401<br>
+                                Addis Ababa, Ethiopia
+                            </span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <a href="tel:+251921329461">+251 921 329 461</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:info@ebaexclusive.com">info@ebaexclusive.com</a>
+                        </li>
+                        <li>
+                            <i class="fab fa-whatsapp"></i>
+                            <a href="#">+251 921 329 461</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="copyright">© 2026 EBA EXCLUSIVE. All rights reserved. <span>Where Confidence Becomes Style</span></div>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Shipping Policy</a>
+                </div>
+            </div>
+        </div>
+
+    </footer>
+
+    <script>
+        // Back to Top Button
+        window.onscroll = function() {
+            const backToTop = document.getElementById('backToTop');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        };
+
+        document.getElementById('backToTop').addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
